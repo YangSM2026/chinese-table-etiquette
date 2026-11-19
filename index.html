@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6ee">
+  <meta name="description" content="中式餐桌礼仪手册，可离线查阅正式宴请、家宴与山东宴席的座次，以及敬酒、用筷和地方食俗。">
+  <title>席间手册 · 中式餐桌礼仪</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f6ee; --card: #fffdf7; --ink: #16383c; --body: #334747;
+      --muted: #57675f; --line: #cfcfc0; --line-dark: #9fa99c;
+      --red: #9a422e; --sage: #e9eee4; --board: #173b42;
+      --serif: "STSong", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, Georgia, serif;
+      --sans: "Instrument Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+      --num: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--body); font: 16px/1.83 var(--sans); }
+    h1,h2,h3,h4,p,ul,ol,blockquote { margin: 0; }
+    h1,h2,h3,h4 { color: var(--ink); }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .21em; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button,a,summary { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible,a:focus-visible,summary:focus-visible { outline: 3px solid #bd582e; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .sr-only { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+    .skip { position: absolute; top: 4px; left: 4px; transform: translateY(-150%); background: var(--paper); padding: .4em 1em; z-index: 5; }
+    .skip:focus { transform: translateY(0); }
+    .wrap { width: min(1152px, calc(100% - 96px)); margin: 0 auto; }
+    .topbar { border-top: 4px solid var(--ink); border-bottom: 1px solid var(--line); }
+    .bar-inner { min-height: 68px; display: flex; align-items: center; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font: 700 23px/1.3 var(--serif); letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
+    .brand-mark { position: relative; width: 34px; height: 34px; border-radius: 5px; background: var(--red); color: #fff7e5; }
+    .brand-mark::before { content: ""; position: absolute; width: 20px; height: 8px; border: 1.5px solid; border-radius: 1px 1px 12px 12px; left: 6px; bottom: 8px; }
+    .brand-mark::after { content: ""; position: absolute; top: 8px; right: 4px; width: 17px; height: 3px; border-block: 1px solid; transform: rotate(-28deg); }
+    nav { display: flex; align-items: center; gap: clamp(15px,2.4vw,32px); margin-left: auto; }
+    nav a { font-size: .91rem; color: var(--body); text-decoration: none; padding: 7px 0; white-space: nowrap; }
+    nav a:hover, .back:hover { color: var(--red); text-decoration: underline; }
+    .print { background: transparent; border: 1px solid var(--line-dark); border-radius: 3px; padding: 5px 12px; font-size: .84rem; line-height: 1.7; }
+    .print:hover { border-color: var(--ink); }
+    main:focus { outline: none; }
+    .hero { display: grid; grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr); grid-template-areas: "heading board" "choices board" "note board"; column-gap: clamp(32px,6vw,84px); align-items: start; padding: 48px 0 30px; }
+    .hero-head { grid-area: heading; align-self: end; }
+    h1 { margin: 0 0 19px; font: 700 clamp(57px,5.7vw,83px)/1.11 var(--serif); letter-spacing: -.045em; }
+    h1 span { display: block; }
+    h1 span:last-child { color: var(--red); }
+    .intro { color: var(--body); font-size: 1.015rem; line-height: 1.9; max-width: 27em; }
+    .scene-controls { grid-area: choices; margin: 24px 0 0; min-width: 0; }
+    .scene-controls h2 { font: 650 14px/1.4 var(--sans); color: var(--ink); margin-bottom: 10px; }
+    .switches { display: inline-flex; max-width: 100%; padding: 3px; background: #ebeade; border-radius: 5px; gap: 3px; }
+    .switches button { background: transparent; border: 0; border-radius: 3px; padding: 8px 17px; min-height: 39px; color: #40534d; font-size: .9rem; line-height: 1.5; }
+    .switches button[aria-pressed="true"] { color: #fffdf2; background: var(--ink); }
+    .switches button:hover:not([aria-pressed="true"]) { background: #dddccf; }
+    .seat-note { grid-area: note; border-left: 2px solid var(--red); padding: 1px 0 1px 16px; margin: 22px 0 0; max-width: 31em; align-self: start; }
+    .seat-note h3 { font: 700 23px/1.4 var(--serif); margin-bottom: 4px; }
+    .seat-note p { line-height: 1.77; font-size: .94rem; }
+    .seat-note .cites { vertical-align: baseline; }
+    .cites { display: inline-flex; vertical-align: .17em; margin-inline: .26em .02em; gap: 3px; }
+    .cites a { display: inline-block; color: var(--red); text-decoration: underline; text-decoration-color: #c59a85; font: 600 11px/1.45 var(--num); padding: 1px 2px; }
+    .cites a:hover { background: #f2dfcd; }
+    .plan-card { grid-area: board; background: var(--board); color: #f0eddb; position: relative; padding: 20px 23px 18px; border-radius: 6px; overflow: hidden; isolation: isolate; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+    .plan-card::before { content: ""; position: absolute; inset: 7px; border: 1px solid #63807b66; border-radius: 3px; pointer-events: none; z-index: -1; }
+    .plan-meta, .door-row { display: flex; align-items: center; }
+    .plan-meta { justify-content: space-between; gap: 10px; line-height: 1.4; z-index: 1; }
+    .plan-meta h2 { font: 600 19px/1.4 var(--serif); color: #f5efdb; letter-spacing: .08em; }
+    .plan-meta span { color: #c3d4c9; font: 500 12px/1.5 var(--sans); }
+    .seat-hint { display: none; }
+    .enhanced .seat-hint { display: inline; }
+    .plan { position: relative; width: min(100%, 355px); aspect-ratio: 1; align-self: center; margin: 7px auto 4px; }
+    .tabletop { position: absolute; inset: 13%; border: 2px solid #b7ae87; border-radius: 50%; background: radial-gradient(circle at 40% 26%,#f7f2dc,#e4dabb 83%); box-shadow: 0 6px 10px #071d253b, inset 0 0 0 3px #f4edd4, inset 0 0 0 4px #adad8d; }
+    .turntable { position: absolute; inset: 22%; display: grid; place-items: center; border-radius: 50%; border: 1px solid #aab1a0; box-shadow: 0 0 0 3px #e8e6d0, 0 0 0 4px #a4ada0, 1px 3px 5px #37504b28; background: radial-gradient(circle at 35% 30%,#e4e8d8 15%,#ced8c8 95%); color: #486360; }
+    .turntable::before { content: ""; position: absolute; inset: 9%; border: 1px dashed #99a99b; border-radius: 50%; }
+    .turntable b { font: 500 clamp(15px,1.45vw,21px)/1.15 var(--serif); letter-spacing: .14em; padding-left: .14em; }
+    .setting { position: absolute; width: 12%; aspect-ratio: 1; transform: translate(-50%,-50%) rotate(var(--angle)); }
+    .setting i { position: absolute; inset: 0; border: 1px solid #6f908b; border-radius: 50%; background: radial-gradient(circle at 39% 33%,#fffdf0 35%,#e6e9d8 75%); box-shadow: inset 0 0 0 1px #f5efdc, inset 0 0 0 2px #6e8e88, 0 1px 2px #294c4332; }
+    .setting i::after { content: ""; position: absolute; inset: 22%; border: 1px solid #a8baaa; border-radius: 50%; }
+    .setting::after { content: ""; position: absolute; left: -25%; top: -12%; width: 3px; height: 135%; border-inline: 1px solid #876f48; transform: rotate(-4deg); }
+    .seat-layer { position: absolute; inset: 0; }
+    .seat,.idle { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%,-50%); }
+    .at-n { --x: 50%; --y: 5.8%; } .at-ne { --x: 81.3%; --y: 18.7%; }
+    .at-e { --x: 94.2%; --y: 50%; } .at-se { --x: 81.3%; --y: 81.3%; }
+    .at-s { --x: 50%; --y: 94.2%; } .at-sw { --x: 18.7%; --y: 81.3%; }
+    .at-w { --x: 5.8%; --y: 50%; } .at-nw { --x: 18.7%; --y: 18.7%; }
+    .seat { min-width: 47px; min-height: 35px; padding: 5px 8px; border: 1px solid #a5b6a8; border-radius: 3px; background: #264c51; color: #fff7e1; font: 600 14px/1.4 var(--sans); white-space: nowrap; text-align: center; }
+    .seat.active { background: #f6e5be; border-color: #f6e5be; color: #543a2c; box-shadow: 0 0 0 2px var(--board),0 0 0 3px #c9ac7e; }
+    .seat:hover { border-color: #fff4ce; }
+    .seat:focus-visible { outline-color: #ffbd83; }
+    .idle { width: 24px; height: 7px; border: 1px solid #718c86; border-radius: 3px; }
+    .at-w.idle,.at-e.idle { transform: translate(-50%,-50%) rotate(90deg); }
+    .at-ne.idle,.at-sw.idle { transform: translate(-50%,-50%) rotate(45deg); }
+    .at-nw.idle,.at-se.idle { transform: translate(-50%,-50%) rotate(-45deg); }
+    .door-row { gap: 10px; justify-content: center; color: #e6e6cf; font-size: 12px; letter-spacing: .07em; }
+    .door-row::before,.door-row::after { content: ""; height: 1px; width: 38px; background: #77918b; }
+    .door-symbol { width: 11px; height: 12px; display: inline-block; border: 1px solid currentColor; border-bottom: 0; position: relative; top: 1px; margin-right: 5px; }
+    .door-symbol::after { content: ""; position: absolute; border-left: 1px solid currentColor; height: 9px; left: 2px; top: 2px; transform: rotate(19deg); }
+    .seat-extra { border-top: 1px solid var(--line); margin-top: 1px; }
+    .table-tips { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px,5vw,76px); margin: 23px 0 16px; }
+    .table-tips h3,.manner h3 { font: 700 19px/1.45 var(--serif); margin-bottom: 5px; }
+    .table-tips p, .manner p { font-size: .94rem; line-height: 1.86; }
+    .transcript { margin-top: 12px; }
+    summary { width: fit-content; cursor: pointer; color: var(--red); font-size: .85rem; padding: 5px 3px 5px 0; }
+    summary:hover { text-decoration: underline; }
+    .read-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 24px; padding: 18px 0 5px; }
+    .scene-text h3 { font: 700 19px/1.5 var(--serif); margin-bottom: 5px; }
+    .scene-text p,.scene-text li { font-size: .855rem; line-height: 1.75; }
+    .scene-text ul { padding: 8px 0 0; list-style: none; }
+    .scene-text li { padding-block: 5px; border-top: 1px dotted var(--line); }
+    .scene-text li strong { color: var(--ink); margin-right: .6em; }
+    .scene-sources { margin-top: 6px; color: var(--muted); }
+    .section { padding: 42px 0; border-top: 1px solid var(--line); }
+    #seating { padding-bottom: 34px; }
+    .section h2 { font: 700 clamp(30px,3.1vw,44px)/1.3 var(--serif); letter-spacing: -.025em; }
+    .section-head { margin-bottom: 24px; }
+    .section-intro { font-size: .96rem; color: var(--muted); margin-top: 7px; line-height: 1.75; }
+    .toast-grid { display: grid; grid-template-columns: minmax(0,1.24fr) minmax(0,1fr); gap: clamp(28px,5vw,70px); align-items: start; }
+    .toast-list { list-style: none; padding: 0; }
+    .toast-list li { display: grid; grid-template-columns: 6.4em 1fr; gap: 15px; padding: 13px 0; border-top: 1px solid var(--line); font-size: .94rem; }
+    .toast-list li:first-child { padding-top: 0; border-top: 0; }
+    .toast-list li:last-child { padding-bottom: 0; }
+    .toast-list h3 { font: 700 18px/1.6 var(--serif); }
+    .phrases { padding: 23px 25px 24px; color: var(--ink); background: var(--sage); border: 1px solid #bfcabc; border-radius: 4px; min-height: 225px; }
+    .phrases h3 { font: 700 24px/1.4 var(--serif); }
+    .phrase-controls { display: flex; flex-wrap: wrap; gap: 3px 13px; margin: 13px 0 17px; }
+    .phrase-controls button { padding: 3px 0 4px; background: transparent; border: 0; border-bottom: 2px solid transparent; color: #54665d; font-size: .87rem; }
+    .phrase-controls button[aria-pressed="true"] { color: var(--red); border-bottom-color: var(--red); font-weight: 700; }
+    .phrase-controls button:hover { color: var(--red); }
+    .sample h4 { color: #4c5e53; font-size: .78rem; font-weight: 600; }
+    .sample blockquote { margin-top: 3px; font: 650 clamp(18px,1.6vw,23px)/1.8 var(--serif); }
+    .sample + .sample { margin-top: 11px; }
+    .enhanced .sample { margin-top: 0; }
+    .manners-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px 33px; }
+    .manner { padding: 14px 1px 0; border-top: 1px solid var(--line-dark); }
+    .manner h3 { display: flex; gap: 8px; align-items: baseline; }
+    .manner h3::before,.custom h3::before { content: ""; display: inline-block; background: var(--red); width: 6px; height: 6px; transform: rotate(45deg); flex: none; align-self: center; }
+    .culture { background: #eeefe6; border-bottom: 1px solid var(--line); }
+    .customs-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 43px; }
+    .custom { padding: 17px 0; border-top: 1px solid #bcc5b9; }
+    .custom h3 { font: 700 21px/1.55 var(--serif); display: flex; align-items: baseline; gap: 11px; }
+    .custom h3::before { background: #6f8a7b; }
+    .custom p { font-size: .94rem; line-height: 1.85; margin-top: 5px; }
+    .references { border-top: 0; }
+    .ref-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 40px; list-style: none; padding: 0; }
+    .ref-list li { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid var(--line); padding: 11px 5px 12px 0; scroll-margin-top: 20px; }
+    .ref-list li:target { background: #f4e5c9; outline: 1px solid #cfad82; }
+    .ref-no { flex: 0 0 21px; color: var(--red); font: 500 13px/1.4 var(--num); }
+    .publisher,.ref-list small { display: block; color: var(--muted); font-size: .76rem; line-height: 1.55; }
+    .ref-list a { font-size: .92rem; line-height: 1.6; color: var(--ink); text-decoration: none; font-weight: 600; }
+    .ref-list a span { font: 500 .85em var(--sans); color: var(--red); }
+    .ref-list a:hover { text-decoration: underline; }
+    .footer { background: #e9e9de; border-top: 1px solid var(--line); }
+    .footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; font-size: .83rem; color: var(--muted); }
+    .back { color: var(--ink); }
+    @media (min-width: 1000px) { .plan { width: min(100%, 380px); } .hero { padding-block: 54px 36px; } }
+    @media (max-width: 950px) {
+      .wrap { width: calc(100% - 54px); }
+      .hero { column-gap: 25px; }
+      .switches button { padding-inline: 11px; }
+      .bar-inner { gap: 15px; }
+      nav { gap: 14px; }
+      .toast-list li { display: block; }
+      .toast-list h3 { margin-bottom: 2px; }
+      .manners-grid { gap: 18px 22px; }
+    }
+    @media (max-width: 730px) {
+      .wrap { width: calc(100% - 36px); }
+      .bar-inner { flex-wrap: wrap; justify-content: space-between; padding-block: 10px 0; gap: 5px 12px; }
+      .brand { font-size: 21px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .print { margin-left: auto; }
+      nav { flex: 1 0 100%; order: 3; margin-left: 0; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 10px; }
+      nav a { font-size: .82rem; }
+      .hero { grid-template-columns: 1fr; grid-template-areas: "heading" "choices" "board" "note"; padding: 28px 0 21px; }
+      h1 { font-size: clamp(34px,7.6vw,55px); margin-bottom: 12px; line-height: 1.23; white-space: normal; }
+      h1 span { display: inline; }
+      .intro { max-width: 38em; font-size: .95rem; }
+      .scene-controls { margin-top: 18px; }
+      .scene-controls h2 { display: inline-block; margin: 0 9px 7px 0; font-size: 13px; }
+      .switches { vertical-align: middle; }
+      .switches button { min-height: 36px; padding: 7px 11px; font-size: .85rem; }
+      .plan-card { margin-top: 14px; padding: 15px 18px 11px; }
+      .plan-meta h2 { font-size: 17px; }
+      .plan { width: min(88%,310px); margin: 3px auto; }
+      .seat-note { margin-top: 17px; max-width: 100%; }
+      .seat-note h3 { font-size: 21px; }
+      .table-tips,.read-grid,.toast-grid,.manners-grid,.customs-grid,.ref-list { grid-template-columns: 1fr; }
+      .table-tips { gap: 12px; margin-top: 15px; }
+      .read-grid { gap: 18px; }
+      .toast-grid { gap: 23px; }
+      .section { padding-block: 32px; }
+      #seating { padding-bottom: 26px; }
+      .section-head { margin-bottom: 18px; }
+      .manners-grid { gap: 14px; }
+      .phrases { min-height: 0; padding: 20px; }
+      .custom { padding: 13px 0; }
+      .ref-list li { padding-block: 9px; }
+    }
+    @media (max-width: 375px) {
+      .wrap { width: calc(100% - 28px); }
+      .scene-controls h2 { display: block; }
+      nav { justify-content: flex-start; gap: 0 13px; }
+      .seat { font-size: 12px; padding-inline: 5px; min-width: 38px; }
+    }
+    @page { size: A4; margin: 14mm 15mm; }
+    @media print {
+      * { box-shadow: none !important; }
+      body { background: white; color: #172a27; font-size: 10pt; line-height: 1.5; }
+      .wrap { width: 100%; }
+      .skip,.topbar,.scene-controls,.seat-note,.plan-card,.transcript summary,.phrase-controls,.footer,.back,.no-print { display: none !important; }
+      .hero { display: block; padding: 0 0 4mm; }
+      h1 { font-size: 26pt; margin: 0; } h1 span { display: inline; color: #173c40 !important; }
+      .intro { display: none; }
+      .section { padding: 4mm 0; } .section-head { margin-bottom: 2mm; } .section h2 { font-size: 19pt; }
+      .section-intro { margin-top: 1mm; font-size: 9pt; }
+      #seating { padding-bottom: 4mm; }
+      .table-tips { margin: 3mm 0; }
+      .transcript { margin: 2mm 0 0; }
+      details::details-content { display: block; content-visibility: visible; }
+      .read-grid { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4mm; padding: 1mm 0 0; }
+      .scene-text p,.scene-text li { font-size: 8pt; line-height: 1.55; }
+      .scene-text li { padding: .7mm 0; }
+      .scene-text h3,.manner h3,.custom h3,.toast-list h3,.table-tips h3 { font-size: 12pt; }
+      .toast-grid { display: block; }
+      .toast-list li { display: block; padding: 1mm 0; }
+      .toast-list h3 { display: inline; margin-right: 2mm; }
+      .toast-list p { display: inline; }
+      .phrases { background: white; border: 0; padding: 3mm 0 0; min-height: 0; }
+      .phrases h3 { font-size: 12pt; }
+      .sample[hidden],.sample { display: block !important; margin: 1.5mm 0 0; }
+      .sample h4,.sample blockquote { display: inline; font-size: 9pt; margin-right: 2mm; }
+      .manners-grid,.customs-grid,.ref-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1mm 5mm; }
+      .manner,.custom { padding: 2mm 0; }
+      .manner p,.custom p,.toast-list li,.table-tips p { font-size: 9pt; }
+      .culture { background: white; }
+      .ref-list li { padding-block: 1.5mm; }
+      .ref-list a { font-size: 9pt; }
+      .publisher,.ref-list small,.ref-no,.cites a { font-size: 7pt; }
+      .manner,.custom,.sample,.ref-list li,.table-tips > div,.scene-text,.toast-list li { break-inside: avoid; }
+      h2,h3,h4 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="topbar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>席间手册</a>
+      <nav aria-label="章节导航">
+        <a href="#seating">入席座次</a><a href="#toasts">敬酒回敬</a><a href="#manners">用餐礼节</a><a href="#customs">传统食俗</a><a href="#sources">出处</a>
+      </nav>
+      <button type="button" class="print" id="print-button" hidden>打印手册</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="seating" class="wrap" aria-labelledby="page-title">
+      <div class="hero">
+        <div class="hero-head">
+          <h1 id="page-title"><span>中式餐桌</span><span>礼仪手册</span></h1>
+          <p class="intro">走进包间，主宾在哪一侧？席间举杯，第一句话怎么说？从一张圆桌开始，看看几种场合里，主人怎样待客，客人怎样回应。</p>
+        </div>
+        <div class="scene-controls" hidden>
+          <h2 id="choose-scene">选择场合</h2>
+          <div id="scene-choices" class="switches" role="group" aria-labelledby="choose-scene"></div>
+        </div>
+        <section class="plan-card" aria-labelledby="plan-title">
+          <div class="plan-meta"><h2 id="plan-title">圆桌座次</h2><span>八人俯视图<span class="seat-hint"> · 点席位看说明</span></span></div>
+          <div class="plan">
+            <div class="tabletop" aria-hidden="true">
+              <div class="turntable"><b>转盘</b></div>
+                <span class="setting" style="left:50.00%;top:14.00%;--angle:0deg"><i></i></span>
+                <span class="setting" style="left:75.46%;top:24.54%;--angle:45deg"><i></i></span>
+                <span class="setting" style="left:86.00%;top:50.00%;--angle:90deg"><i></i></span>
+                <span class="setting" style="left:75.46%;top:75.46%;--angle:135deg"><i></i></span>
+                <span class="setting" style="left:50.00%;top:86.00%;--angle:180deg"><i></i></span>
+                <span class="setting" style="left:24.54%;top:75.46%;--angle:225deg"><i></i></span>
+                <span class="setting" style="left:14.00%;top:50.00%;--angle:270deg"><i></i></span>
+                <span class="setting" style="left:24.54%;top:24.54%;--angle:315deg"><i></i></span>
+            </div>
+            <div class="seat-layer" id="seat-layer" role="group" aria-label="正式宴请席位，入口位于下方">
+              <span class="seat at-n">主人</span>
+              <span class="seat at-ne">次宾</span>
+              <span class="idle at-e" aria-hidden="true"></span>
+              <span class="idle at-se" aria-hidden="true"></span>
+              <span class="idle at-s" aria-hidden="true"></span>
+              <span class="idle at-sw" aria-hidden="true"></span>
+              <span class="idle at-w" aria-hidden="true"></span>
+              <span class="seat at-nw active">主宾</span>
+            </div>
+          </div>
+          <div class="door-row"><span><i class="door-symbol" aria-hidden="true"></i>入口</span></div>
+        </section>
+        <div class="seat-note" id="seat-note" role="status" aria-live="polite" aria-atomic="true">
+          <h3>主宾</h3><p>主人面对入口时，他的右手在图的左侧。主宾坐在主人右手边。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-01" aria-label="查看来源 1，礼宾知识">01</a><a href="#ref-02" aria-label="查看来源 2，关于加强机关党员干部文明礼仪规范学习的通知">02</a></span></p>
+        </div>
+      </div>
+      <div class="seat-extra">
+        <div class="table-tips">
+          <div><h3>有席签，照签落座</h3><p>多桌宴会先找桌号，再看姓名。只排桌次时，在指定桌等主人招呼。想和同行人坐近些，先问负责排座的人。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-01" aria-label="查看来源 1，礼宾知识">01</a></span></p></div>
+          <div><h3>没席签，先问主人</h3><p>一句“我坐哪儿方便？”就够了。家宴可以让长辈先挑，朋友小聚可以自由围坐。用助行器的客人若想靠近过道，先把椅子和通路留好。</p></div>
+        </div>
+        <details class="transcript" id="seat-transcript">
+          <summary>三种场合的文字版座次</summary>
+          <div class="read-grid">
+          <article class="scene-text" data-scene="formal" data-default="nw" data-short="单主人圆桌">
+            <h3>正式宴请</h3>
+            <p class="scene-intro">以单主人圆桌为例。主人坐在图上方，面向入口。站在门口看，主宾在图的左上方。</p>
+            <ul>
+              <li data-place="n"><strong>主人</strong><span>面向入口，右手边是主宾。作为东道主，可以在来客落座前介绍彼此，告诉大家给谁留了位置。</span></li>
+              <li data-place="nw"><strong>主宾</strong><span>坐在主人自己的右手边。主人面向图下方，因此主宾在图上是左上席，转身就能与主人交谈。</span></li>
+              <li data-place="ne"><strong>次宾</strong><span>此例把第二位受邀宾客安排在主人左手边。若现场另有席签，按席签就座。</span></li>
+            </ul>
+            <p class="scene-sources">座次资料 <span class="cites"><span class="sr-only">资料 </span><a href="#ref-01" aria-label="查看来源 1，礼宾知识">01</a><a href="#ref-02" aria-label="查看来源 2，关于加强机关党员干部文明礼仪规范学习的通知">02</a></span></p>
+          </article>
+          <article class="scene-text" data-scene="family" data-default="ne" data-short="家宴安排示例">
+            <h3>家庭聚餐</h3>
+            <p class="scene-intro">家宴可以先问长辈坐哪里舒服。这里把孩子和照看者安排在一起，给要起身添菜的人留出通道。</p>
+            <ul>
+              <li data-place="ne"><strong>长辈</strong><span>先请长辈挑位置。这个例子把安静的一侧留给长辈。若长辈希望靠近出口，按本人的选择换座即可。</span></li>
+              <li data-place="e"><strong>家人</strong><span>坐在长辈旁边，方便交谈。要替对方盛汤或夹菜，先问想要多少，再拿公勺或公筷。</span></li>
+              <li data-place="sw"><strong>孩子</strong><span>和照看自己的家人相邻，把热汤和茶壶摆到孩子够不到的地方。</span></li>
+              <li data-place="w"><strong>照看者</strong><span>坐在孩子旁边，方便照应，也能让孩子跟同桌的人说话。</span></li>
+              <li data-place="s"><strong>主人</strong><span>这个例子里，张罗饭菜的人坐在靠入口的一侧，进出厨房方便。家里的座位随实际需要调整。</span></li>
+            </ul>
+            <p class="scene-sources">实用安排示例 </p>
+          </article>
+          <article class="scene-text" data-scene="shandong" data-default="s" data-short="主陪与副陪">
+            <h3>山东宴席</h3>
+            <p class="scene-intro">山东部分地方宴席把招待客人的一方称为“陪”。此例中主陪与副陪相对，各自的左右都从本人落座后看。</p>
+            <ul>
+              <li data-place="n"><strong>主陪</strong><span>请客一方主持这桌宴席的人，在这个排法中面门而坐。主宾和副主宾分坐其右、左两侧。</span></li>
+              <li data-place="nw"><strong>主宾</strong><span>这桌主要邀请的客人，在主陪本人的右边，也就是图的左上方。</span></li>
+              <li data-place="ne"><strong>副主宾</strong><span>位于主陪本人的左边，也就是图的右上方。有的地方也称次宾。</span></li>
+              <li data-place="s"><strong>副陪</strong><span>同属请客一方，坐在主陪对面，协助招呼另一侧的客人。副陪面向图上方，自己的右边就是图的右边。</span></li>
+              <li data-place="se"><strong>三宾</strong><span>在采用这种排法的宴席上，三宾坐副陪本人的右侧，位于图的右下方。</span></li>
+              <li data-place="sw"><strong>四宾</strong><span>四宾坐副陪本人的左侧，位于图的左下方。各地称呼和其余席位的安排会有差别。</span></li>
+            </ul>
+            <p class="scene-sources">座次资料 <span class="cites"><span class="sr-only">资料 </span><a href="#ref-03" aria-label="查看来源 3，香港人内地生活小百科—山东篇">03</a><a href="#ref-10" aria-label="查看来源 10，老烟台民间宴会有讲究">10</a></span></p>
+          </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="toasts" aria-labelledby="toast-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="toast-title">敬酒与回敬</h2>
+          <p class="section-intro">可以举酒，也可以举茶。先把祝愿说给对方听，喝什么、喝多少，由各人自己决定。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-04" aria-label="查看来源 4，文明礼仪常识">04</a><a href="#ref-13" aria-label="查看来源 13，倡议书">13</a></span></p>
+        </div>
+        <div class="toast-grid">
+          <ul class="toast-list">
+            <li><h3>等主人开席</h3><p>正式宴请里，第一轮通常由主人向全桌致意。有人致辞，先放下筷子，听完再举杯。想单独道谢，可以等这一轮结束。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-04" aria-label="查看来源 4，文明礼仪常识">04</a><a href="#ref-05" aria-label="查看来源 5，不可不知的常用礼貌用语（1）">05</a></span></p></li>
+            <li><h3>找对时机</h3><p>有明确主宾时，可先向主宾致意。家里办寿宴，先把祝愿说给寿星。等对方咽下食物、手上空出来，再转向对方举杯。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-04" aria-label="查看来源 4，文明礼仪常识">04</a><a href="#ref-05" aria-label="查看来源 5，不可不知的常用礼貌用语（1）">05</a></span></p></li>
+            <li><h3>隔桌也能敬</h3><p>离得近可以轻碰杯，离得远，目光相接、举杯示意即可。有些人向长辈致意会略放低杯沿，彼此无需反复比高低。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-04" aria-label="查看来源 4，文明礼仪常识">04</a><a href="#ref-05" aria-label="查看来源 5，不可不知的常用礼貌用语（1）">05</a></span></p></li>
+            <li><h3>接受辞酒</h3><p>添酒前先问对方。听到“我喝茶”，就把茶递过去。轮到自己回敬时，说出一件想感谢的事，也可以用茶或水遥敬。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-05" aria-label="查看来源 5，不可不知的常用礼貌用语（1）">05</a><a href="#ref-13" aria-label="查看来源 13，倡议书">13</a></span></p></li>
+          </ul>
+          <aside class="phrases" aria-labelledby="phrases-title">
+            <h3 id="phrases-title">席间怎么说</h3>
+            <div class="phrase-controls" id="phrase-choices" role="group" aria-label="按场合选择说法" hidden></div>
+            <div class="samples" id="samples" aria-live="polite" aria-atomic="true">
+              <div class="sample" data-label="开席"><h4>主人招呼大家</h4><blockquote>“谢谢大家特地过来。菜刚上，咱们趁热吃。杯里是茶还是酒，都随意。”</blockquote></div>
+              <div class="sample" data-label="回敬"><h4>客人答谢主人</h4><blockquote>“谢谢您张罗这一桌。我也敬您一杯，今天能聚在一起很开心。”</blockquote></div>
+              <div class="sample" data-label="祝寿"><h4>晚辈向长辈致意</h4><blockquote>“奶奶，今天大家能坐在一起陪您过生日，真好。我用茶敬您，祝您身体好、天天开心。”</blockquote></div>
+              <div class="sample" data-label="辞酒"><h4>给自己换杯茶</h4><blockquote>“谢谢您，我今天喝茶。也借这杯茶祝您一切顺利。”</blockquote></div>
+              <div class="sample" data-label="应答"><h4>对方已经辞酒</h4><blockquote>“好，那就喝茶。来，尝尝这道刚上的菜。”</blockquote></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="manners" aria-labelledby="manners-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="manners-title">从第一筷到散席</h2></div>
+        <div class="manners-grid">
+          <article class="manner"><h3>赴宴与点菜</h3><p>应邀后确认时间、地点和人数，有忌口或食物过敏可提前告诉主人。做东时，先问“有什么吃不了的？”再按人数点菜，吃完还可加。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-01" aria-label="查看来源 1，礼宾知识">01</a><a href="#ref-12" aria-label="查看来源 12，如何吃得更安全">12</a></span></p></article>
+          <article class="manner"><h3>什么时候动筷</h3><p>正式请客，听到主人招呼再开始。在家里，长辈说“趁热吃”，便可以应一声动筷。第一次取菜留些给邻座，一盘菜喜欢的话可以再取。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-04" aria-label="查看来源 4，文明礼仪常识">04</a></span></p></article>
+          <article class="manner"><h3>公筷与布菜</h3><p>用公筷把菜夹进自己的碗碟，再换私筷入口。给人布菜前问一句“要不要来一点？”对方若想自己夹，把公筷递过去即可。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-06" aria-label="查看来源 6，“公筷公勺”使用标准指引（试行）">06</a></span></p></article>
+          <article class="manner"><h3>筷子暂放何处</h3><p>手边有筷架，就把筷子并放在架上。聊天时先搁筷，避免拿筷尖指人、在公盘里翻找，或把筷子直插进饭里。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-02" aria-label="查看来源 2，关于加强机关党员干部文明礼仪规范学习的通知">02</a><a href="#ref-06" aria-label="查看来源 6，“公筷公勺”使用标准指引（试行）">06</a></span></p></article>
+          <article class="manner"><h3>什么时候转盘</h3><p>先看有没有人正在夹菜、盛汤或上菜，等手收回再慢慢转。想取远处的菜，可以请邻座帮忙转过来，给热菜和汤勺都留些空间。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-07" aria-label="查看来源 7，餐饮服务规范">07</a></span></p></article>
+          <article class="manner"><h3>提前离席与收尾</h3><p>要早走，事先或在谈话间隙向主人致谢告辞。散席时问问谁愿意带走余菜，用干净的公勺或公筷分装。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-06" aria-label="查看来源 6，“公筷公勺”使用标准指引（试行）">06</a><a href="#ref-12" aria-label="查看来源 12，如何吃得更安全">12</a></span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section culture" id="customs" aria-labelledby="customs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="customs-title">餐桌上的传统食俗</h2>
+          <p class="section-intro">同样是斟一杯茶、让出上席，换个地方或节日，意思也会不同。</p>
+        </div>
+        <div class="customs-grid">
+          <article class="custom"><h3>广府茶楼的叩指与揭盖</h3><p>邻座添茶时，茶客可屈指轻叩桌面，向倒茶的人道谢。壶里的水喝完了，把壶盖揭开、半搁在壶边，在一些广府茶楼就是请店员续水的信号。初次饮茶，说声“谢谢”也很自然。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-08" aria-label="查看来源 8，茶楼文化，广府的“一盅两件”大有来头！">08</a></span></p></article>
+          <article class="custom"><h3>年夜饭为什么端一条整鱼</h3><p>“鱼”和“余”同音，上整鱼寄托年年有余的愿望。北方一些家庭包饺子迎新岁，江南人家蒸年糕讨“年年高”的口彩。在苏州年菜里，外形像如意的黄豆芽也叫“如意菜”。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-09" aria-label="查看来源 9，春节食俗：品味美食，感受口彩寓意">09</a></span></p></article>
+          <article class="custom"><h3>老烟台婚宴的送亲大客</h3><p>当地旧俗里，新娘一方派亲人送嫁，男方主人把这些代表称为“送亲大客”，首桌的上席为他们预留。席位说的是这场婚礼里两家人的关系。今天赴喜宴，照请帖桌号和新人家的安排就座。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-10" aria-label="查看来源 10，老烟台民间宴会有讲究">10</a></span></p></article>
+          <article class="custom"><h3>古书里也有以茶代酒</h3><p>《三国志》记载，韦曜酒量有限，早年受到孙皓礼遇，宴席上曾获准用茶代酒。传记也记下，他失宠后又受到逼饮。同一人的两段遭遇，留下了当时酒席上劝饮压力的记录。<span class="cites"><span class="sr-only">资料 </span><a href="#ref-11" aria-label="查看来源 11，三国志 · 卷六十五 · 吴书 · 韦曜传">11</a></span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section references" id="sources" aria-labelledby="source-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="source-title">资料出处</h2>
+          <p class="section-intro">正文数字对应下列原文。家宴座位和席间对白是应用示例。原文链接需联网打开。</p></div>
+        <ol class="ref-list">
+          <li id="ref-01" tabindex="-1"><span class="ref-no" aria-hidden="true">01</span>
+            <div><span class="publisher">中华人民共和国外交部</span>
+            <a href="https://www.mfa.gov.cn/ziliao_674904/lbzs_674975/200705/t20070524_7949248.shtml" target="_blank" rel="noopener noreferrer">礼宾知识 <span aria-hidden="true">↗</span></a>
+            <small>宴请中的订菜、席签与桌次</small></div></li>
+          <li id="ref-02" tabindex="-1"><span class="ref-no" aria-hidden="true">02</span>
+            <div><span class="publisher">江汉大学</span>
+            <a href="https://xxbgs.jhun.edu.cn/73/da/c8323a29658/pagem.htm" target="_blank" rel="noopener noreferrer">关于加强机关党员干部文明礼仪规范学习的通知 <span aria-hidden="true">↗</span></a>
+            <small>中餐的位次排列、用筷与斟酒</small></div></li>
+          <li id="ref-03" tabindex="-1"><span class="ref-no" aria-hidden="true">03</span>
+            <div><span class="publisher">香港特别行政区政府驻山东联络处</span>
+            <a href="https://www.cmab.gov.hk/doc/tc/documents/publications_and_press_releases/practical_guide_shandong_c.pdf" target="_blank" rel="noopener noreferrer">香港人内地生活小百科—山东篇 <span aria-hidden="true">↗</span></a>
+            <small>附录 II《山东酒桌文化》· PDF</small></div></li>
+          <li id="ref-04" tabindex="-1"><span class="ref-no" aria-hidden="true">04</span>
+            <div><span class="publisher">国家能源局福建监管办公室</span>
+            <a href="https://fjb.nea.gov.cn/ztzl/jswmjs/202311/t20231110_203246.html" target="_blank" rel="noopener noreferrer">文明礼仪常识 <span aria-hidden="true">↗</span></a>
+            <small>第六部分“宴请礼仪”</small></div></li>
+          <li id="ref-05" tabindex="-1"><span class="ref-no" aria-hidden="true">05</span>
+            <div><span class="publisher">福州大学树人网</span>
+            <a href="https://sr.fzu.edu.cn/info/1015/7001.htm" target="_blank" rel="noopener noreferrer">不可不知的常用礼貌用语（1） <span aria-hidden="true">↗</span></a>
+            <small>敬酒、碰杯与辞酒</small></div></li>
+          <li id="ref-06" tabindex="-1"><span class="ref-no" aria-hidden="true">06</span>
+            <div><span class="publisher">广东省商务厅、广东省文明办、广东省市场监督管理局</span>
+            <a href="https://www.jiangmen.gov.cn/attachment/0/135/135942/2068446.pdf" target="_blank" rel="noopener noreferrer">“公筷公勺”使用标准指引（试行） <span aria-hidden="true">↗</span></a>
+            <small>使用要求 · PDF</small></div></li>
+          <li id="ref-07" tabindex="-1"><span class="ref-no" aria-hidden="true">07</span>
+            <div><span class="publisher">内蒙古自治区机关事务管理局</span>
+            <a href="https://www.ggj.gov.cn/ztzl/tjjgswbzhgz/bzwj/201906/P020190611381551996902.pdf" target="_blank" rel="noopener noreferrer">餐饮服务规范 <span aria-hidden="true">↗</span></a>
+            <small>JGSW/HQ TG302.1.1-2018，第 5.6.1.6 条 · PDF</small></div></li>
+          <li id="ref-08" tabindex="-1"><span class="ref-no" aria-hidden="true">08</span>
+            <div><span class="publisher">广州市文化广电旅游局网站</span>
+            <a href="https://wglj.gz.gov.cn/ztmb/gzhyn/whgz/content/post_8832957.html" target="_blank" rel="noopener noreferrer">茶楼文化，广府的“一盅两件”大有来头！ <span aria-hidden="true">↗</span></a>
+            <small>叩手谢茶、开盖续水</small></div></li>
+          <li id="ref-09" tabindex="-1"><span class="ref-no" aria-hidden="true">09</span>
+            <div><span class="publisher">中国非物质文化遗产网 · 中国非物质文化遗产数字博物馆</span>
+            <a href="https://www.ihchina.cn/special2025/details/29628.html" target="_blank" rel="noopener noreferrer">春节食俗：品味美食，感受口彩寓意 <span aria-hidden="true">↗</span></a>
+            <small>全鱼、饺子、年糕与苏州年菜</small></div></li>
+          <li id="ref-10" tabindex="-1"><span class="ref-no" aria-hidden="true">10</span>
+            <div><span class="publisher">史纪明《烟台晚报》· 齐鲁网转载</span>
+            <a href="https://news.iqilu.com/shandong/shandonggedi/20250628/5827038.shtml" target="_blank" rel="noopener noreferrer">老烟台民间宴会有讲究 <span aria-hidden="true">↗</span></a>
+            <small>家宴席位与婚宴的送亲大客</small></div></li>
+          <li id="ref-11" tabindex="-1"><span class="ref-no" aria-hidden="true">11</span>
+            <div><span class="publisher">陈寿撰 · 维基文库电子文本</span>
+            <a href="https://zh.wikisource.org/zh-hans/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B765" target="_blank" rel="noopener noreferrer">三国志 · 卷六十五 · 吴书 · 韦曜传 <span aria-hidden="true">↗</span></a>
+            <small>孙皓宴席中以茶代酒的记载</small></div></li>
+          <li id="ref-12" tabindex="-1"><span class="ref-no" aria-hidden="true">12</span>
+            <div><span class="publisher">国家市场监督管理总局</span>
+            <a href="https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20233/P020220830374811051723.pdf" target="_blank" rel="noopener noreferrer">如何吃得更安全 <span aria-hidden="true">↗</span></a>
+            <small>《食品安全消费提示、风险提示和风险解析（2020—2021年）》中的节约用餐提示 · PDF</small></div></li>
+          <li id="ref-13" tabindex="-1"><span class="ref-no" aria-hidden="true">13</span>
+            <div><span class="publisher">永州市教育局网站</span>
+            <a href="https://jyj.yzcity.gov.cn/jyj/0202/202102/8d5ae115ef0f4553a9175303d84b9277.shtml" target="_blank" rel="noopener noreferrer">倡议书 <span aria-hidden="true">↗</span></a>
+            <small>2021 年 2 月 9 日，以茶代酒与自愿饮酒</small></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><span>席间手册 · 中式餐桌礼仪</span><a class="back" href="#top">回到页首 ↑</a></div></footer>
+  <script>
+    (() => {
+      "use strict";
+      const positions = ["n", "ne", "e", "se", "s", "sw", "w", "nw"];
+      const sceneArticles = Array.from(document.querySelectorAll(".scene-text"));
+      const layer = document.getElementById("seat-layer");
+      const note = document.getElementById("seat-note");
+      const sceneChoices = document.getElementById("scene-choices");
+      const phraseChoices = document.getElementById("phrase-choices");
+      const samples = Array.from(document.querySelectorAll(".sample"));
+      const transcript = document.getElementById("seat-transcript");
+      const sceneControls = document.querySelector(".scene-controls");
+      const printButton = document.getElementById("print-button");
+
+      function makeChoice(text, controls, action) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = text;
+        button.setAttribute("aria-controls", controls);
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", action);
+        return button;
+      }
+
+      function markChoice(group, chosen) {
+        group.querySelectorAll("button").forEach(button => {
+          button.setAttribute("aria-pressed", String(button === chosen));
+        });
+      }
+
+      function showScene(article, sceneButton) {
+        markChoice(sceneChoices, sceneButton);
+        const name = article.querySelector("h3").textContent;
+        const sourceLinks = article.querySelector(".cites");
+        layer.setAttribute("aria-label", name + "席位，入口位于下方。选择有名称的席位可查看说明。");
+        const entries = new Map(Array.from(article.querySelectorAll("[data-place]"))
+          .map(item => [item.dataset.place, item]));
+        const seatElements = document.createDocumentFragment();
+        let initialButton;
+
+        function chooseSeat(item, chosen) {
+          markChoice(layer, chosen);
+          layer.querySelectorAll("button").forEach(button => {
+            button.classList.toggle("active", button === chosen);
+          });
+          const title = document.createElement("h3");
+          title.textContent = item.querySelector("strong").textContent + " · " + article.dataset.short;
+          const description = document.createElement("p");
+          description.append(item.querySelector("span").textContent);
+          if (sourceLinks) description.append(" ", sourceLinks.cloneNode(true));
+          note.replaceChildren(title, description);
+        }
+
+        for (const pos of positions) {
+          const item = entries.get(pos);
+          if (!item) {
+            const idle = document.createElement("span");
+            idle.className = "idle at-" + pos;
+            idle.setAttribute("aria-hidden", "true");
+            seatElements.append(idle);
+            continue;
+          }
+          const button = makeChoice(item.querySelector("strong").textContent, "seat-note",
+            () => chooseSeat(item, button));
+          button.className = "seat at-" + pos;
+          seatElements.append(button);
+          if (pos === article.dataset.default) initialButton = button;
+        }
+        layer.replaceChildren(seatElements);
+        chooseSeat(entries.get(article.dataset.default), initialButton);
+      }
+
+      sceneArticles.forEach(article => {
+        const button = makeChoice(article.querySelector("h3").textContent, "seat-layer seat-note",
+          () => showScene(article, button));
+        sceneChoices.append(button);
+      });
+      showScene(sceneArticles[0], sceneChoices.firstElementChild);
+      sceneControls.hidden = false;
+
+      function showSample(selected, button) {
+        markChoice(phraseChoices, button);
+        samples.forEach(sample => { sample.hidden = sample !== selected; });
+      }
+      samples.forEach(sample => {
+        const button = makeChoice(sample.dataset.label, "samples", () => showSample(sample, button));
+        phraseChoices.append(button);
+      });
+      showSample(samples[0], phraseChoices.firstElementChild);
+      phraseChoices.hidden = false;
+
+      document.documentElement.classList.add("enhanced");
+      let previousOpen;
+      window.addEventListener("beforeprint", () => {
+        if (previousOpen === undefined) previousOpen = transcript.open;
+        transcript.open = true;
+      });
+      window.addEventListener("afterprint", () => {
+        if (previousOpen !== undefined) transcript.open = previousOpen;
+        previousOpen = undefined;
+      });
+      printButton.addEventListener("click", () => window.print());
+      printButton.hidden = false;
+    })();
+  </script>
+</body>
+</html>
